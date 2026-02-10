@@ -14,5 +14,5 @@ export const config = {
     import.meta.env.VITE_APP_CLONE_VOICE_URL ||
     `http://localhost:${PORT}/clone-voice`,
   ENABLE_LATENCY_REPORTING:
-    import.meta.env.VITE_ENABLE_LATENCY_REPORTING === 'true' || false,
+    import.meta.env.VITE_ENABLE_LATENCY_REPORTING === "true" || false,
 };

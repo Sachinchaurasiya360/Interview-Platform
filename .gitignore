@@ -14,10 +14,12 @@ lerna-debug.log*
 build
 dist
 data-output
-
+.env
 # Tests
 coverage
 reports
+
+interview-platform.pem
 
 # Dependency directories
 node_modules
