@@ -7,6 +7,7 @@ import { v4 } from "uuid";
 
 import { Chat } from "./app/chat/Chat";
 import { Layout } from "./app/components/Layout";
+import { PermissionRequest } from "./app/components/PermissionRequest";
 import { ConfigView } from "./app/configuration/ConfigView";
 import {
   get as getConfiguration,
@@ -73,6 +74,8 @@ function App() {
   const [chatting, setChatting] = useState(false);
   const [userName, setUserName] = useState("");
   const [latencyData, setLatencyData] = useState<InteractionLatency[]>([]);
+  const [permissionsGranted, setPermissionsGranted] = useState(false);
+  const [showPermissionRequest, setShowPermissionRequest] = useState(true);
 
   const currentInteractionId = useRef<string | null>(null);
   const stopRecordingRef = useRef<(() => void) | undefined>(undefined);
@@ -548,6 +551,22 @@ function App() {
           },
         }}
       />
+      {showPermissionRequest && (
+        <PermissionRequest
+          onPermissionsGranted={() => {
+            setPermissionsGranted(true);
+            setShowPermissionRequest(false);
+            toast.success("Camera and microphone access granted!");
+          }}
+          onPermissionsDenied={() => {
+            setShowPermissionRequest(false);
+            toast.error(
+              "Camera and microphone access denied. Some features may not work properly.",
+              { duration: 5000 },
+            );
+          }}
+        />
+      )}
       <Layout chatMode={chatting}>{initialized ? content : ""}</Layout>
     </FormProvider>
   );

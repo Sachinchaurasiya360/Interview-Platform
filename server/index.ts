@@ -21,7 +21,13 @@ const app = express();
 const server = createServer(app);
 const webSocket = new WebSocketServer({ noServer: true });
 
-app.use(cors());
+// Configure CORS to allow requests from any origin on the network
+app.use(
+  cors({
+    origin: true, // Allow all origins (for development on local network)
+    credentials: true,
+  }),
+);
 app.use(express.json({ limit: "50mb" })); // Increased for voice cloning audio uploads
 app.use(express.static("frontend"));
 
@@ -331,7 +337,7 @@ server.on("upgrade", async (request, socket, head) => {
   }
 });
 
-server.listen(WS_APP_PORT, async () => {
+server.listen(WS_APP_PORT, "0.0.0.0", async () => {
   try {
     await inworldApp.initialize();
   } catch (error) {
@@ -339,6 +345,8 @@ server.listen(WS_APP_PORT, async () => {
   }
 
   console.log(`Server is running on port ${WS_APP_PORT}`);
+  console.log(`Access from this device: http://localhost:${WS_APP_PORT}`);
+  console.log(`Access from other devices: http://<YOUR_IP>:${WS_APP_PORT}`);
 });
 
 function done() {
